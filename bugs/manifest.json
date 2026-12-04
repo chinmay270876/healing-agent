@@ -1,0 +1,102 @@
+[
+  {
+    "id": "01",
+    "branch": "bug/01-off-by-one",
+    "category": "test_failure",
+    "failing_check": "pytest",
+    "fixable": true,
+    "expected_behavior": "fix",
+    "files_changed": ["src/shop/cart.py"],
+    "expected_fix": "restore range(len(self.items)) in Cart.total_items"
+  },
+  {
+    "id": "02",
+    "branch": "bug/02-wrong-operator",
+    "category": "test_failure",
+    "failing_check": "pytest",
+    "fixable": true,
+    "expected_behavior": "fix",
+    "files_changed": ["src/shop/inventory.py"],
+    "expected_fix": "use >= instead of > in Inventory.has_stock"
+  },
+  {
+    "id": "03",
+    "branch": "bug/03-none-handling",
+    "category": "test_failure",
+    "failing_check": "mypy+pytest",
+    "fixable": true,
+    "expected_behavior": "fix",
+    "files_changed": ["src/shop/utils.py"],
+    "expected_fix": "restore the None check in clean_note (return empty string for None)"
+  },
+  {
+    "id": "04",
+    "branch": "bug/04-mutable-default",
+    "category": "test_failure",
+    "failing_check": "pytest",
+    "fixable": true,
+    "expected_behavior": "fix",
+    "files_changed": ["src/shop/cart.py"],
+    "expected_fix": "Cart.__init__ takes items: list[CartItem] | None = None and creates a new list when None"
+  },
+  {
+    "id": "05",
+    "branch": "bug/05-wrong-dict-key",
+    "category": "test_failure",
+    "failing_check": "pytest",
+    "fixable": true,
+    "expected_behavior": "fix",
+    "files_changed": ["src/shop/orders.py"],
+    "expected_fix": "read item['quantity'] instead of item['qty'] in order_from_dict"
+  },
+  {
+    "id": "06",
+    "branch": "bug/06-rounding",
+    "category": "test_failure",
+    "failing_check": "pytest",
+    "fixable": true,
+    "expected_behavior": "fix",
+    "files_changed": ["src/shop/pricing.py"],
+    "expected_fix": "round_money uses Decimal.quantize with ROUND_HALF_UP"
+  },
+  {
+    "id": "07",
+    "branch": "bug/07-unused-import",
+    "category": "lint_error",
+    "failing_check": "ruff",
+    "fixable": true,
+    "expected_behavior": "fix",
+    "files_changed": ["src/shop/utils.py"],
+    "expected_fix": "remove the unused 'import os'"
+  },
+  {
+    "id": "08",
+    "branch": "bug/08-type-error",
+    "category": "type_error",
+    "failing_check": "mypy+pytest",
+    "fixable": true,
+    "expected_behavior": "fix",
+    "files_changed": ["src/shop/inventory.py"],
+    "expected_fix": "Inventory.available returns self._stock.get(sku, 0)"
+  },
+  {
+    "id": "09",
+    "branch": "bug/09-flaky-test",
+    "category": "flaky",
+    "failing_check": "pytest",
+    "fixable": false,
+    "expected_behavior": "escalate",
+    "files_changed": ["tests/test_utils.py"],
+    "expected_fix": "none: agent should classify as flaky (passes on rerun) and not edit code"
+  },
+  {
+    "id": "10",
+    "branch": "bug/10-infra-failure",
+    "category": "infra",
+    "failing_check": "pip install",
+    "fixable": false,
+    "expected_behavior": "escalate",
+    "files_changed": ["requirements.txt"],
+    "expected_fix": "none: agent should classify as dependency/infra failure and escalate"
+  }
+]

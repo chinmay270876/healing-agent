@@ -1,0 +1,9 @@
+anthropic>=0.40
+fastapi>=0.110
+uvicorn>=0.29
+PyGithub>=2.3
+docker>=7.0
+python-dotenv>=1.0
+httpx>=0.27
+pytest>=8.0
+ruff>=0.6
