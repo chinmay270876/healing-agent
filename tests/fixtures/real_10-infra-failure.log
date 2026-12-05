@@ -1,0 +1,157 @@
+﻿2026-12-05T09:21:46.1673922Z Current runner version: '2.338.2'
+2026-12-05T09:21:46.1690536Z ##[group]Runner Image Provisioner
+2026-12-05T09:21:46.1691078Z Hosted Compute Agent
+2026-12-05T09:21:46.1691541Z Version: 20261111.635
+2026-12-05T09:21:46.1691983Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T09:21:46.1692425Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T09:21:46.1692897Z Worker ID: {f1546d51-d87c-467f-8115-bde10aa74b07}
+2026-12-05T09:21:46.1693338Z Region: centralus
+2026-12-05T09:21:46.1693718Z Cloud: Azure
+2026-12-05T09:21:46.1694108Z ##[endgroup]
+2026-12-05T09:21:46.1694939Z ##[group]Operating System
+2026-12-05T09:21:46.1695365Z Ubuntu
+2026-12-05T09:21:46.1695700Z 26.04.1
+2026-12-05T09:21:46.1696018Z LTS
+2026-12-05T09:21:46.1696454Z ##[endgroup]
+2026-12-05T09:21:46.1697026Z ##[group]Runner Image
+2026-12-05T09:21:46.1697439Z Image: ubuntu-26.04
+2026-12-05T09:21:46.1697804Z Version: 20261129.15.1
+2026-12-05T09:21:46.1698659Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T09:21:46.1699564Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T09:21:46.1700178Z ##[endgroup]
+2026-12-05T09:21:46.1700908Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T09:21:46.1702627Z Contents: read
+2026-12-05T09:21:46.1702994Z Metadata: read
+2026-12-05T09:21:46.1703336Z Packages: read
+2026-12-05T09:21:46.1703731Z ##[endgroup]
+2026-12-05T09:21:46.1705032Z Secret source: Actions
+2026-12-05T09:21:46.1705690Z Cache mode: write
+2026-12-05T09:21:46.1706119Z Prepare workflow directory
+2026-12-05T09:21:46.1928192Z Prepare all required actions
+2026-12-05T09:21:46.1974266Z Getting action download info
+2026-12-05T09:21:46.4057770Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T09:21:46.4726573Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-05T09:21:46.6091361Z Complete job name: checks
+2026-12-05T09:21:46.6620425Z ##[group]Run actions/checkout@v4
+2026-12-05T09:21:46.6620850Z with:
+2026-12-05T09:21:46.6621116Z   repository: chinmay270876/playground-app
+2026-12-05T09:21:46.6623118Z   token: ***
+2026-12-05T09:21:46.6623362Z   ssh-strict: true
+2026-12-05T09:21:46.6623611Z   ssh-user: git
+2026-12-05T09:21:46.6623865Z   persist-credentials: true
+2026-12-05T09:21:46.6624140Z   clean: true
+2026-12-05T09:21:46.6624395Z   sparse-checkout-cone-mode: true
+2026-12-05T09:21:46.6624690Z   fetch-depth: 1
+2026-12-05T09:21:46.6624936Z   fetch-tags: false
+2026-12-05T09:21:46.6625190Z   show-progress: true
+2026-12-05T09:21:46.6625445Z   lfs: false
+2026-12-05T09:21:46.6625687Z   submodules: false
+2026-12-05T09:21:46.6625942Z   set-safe-directory: true
+2026-12-05T09:21:46.6626229Z   allow-unsafe-pr-checkout: false
+2026-12-05T09:21:46.6626591Z ##[endgroup]
+2026-12-05T09:21:46.8435131Z Syncing repository: chinmay270876/playground-app
+2026-12-05T09:21:46.8436216Z ##[group]Getting Git version info
+2026-12-05T09:21:46.8436910Z Working directory is '/home/runner/work/playground-app/playground-app'
+2026-12-05T09:21:46.8437561Z [command]/usr/bin/git version
+2026-12-05T09:21:46.8463736Z git version 2.56.1
+2026-12-05T09:21:46.8484185Z ##[endgroup]
+2026-12-05T09:21:46.8489034Z Temporarily overriding HOME='/home/runner/work/_temp/24d15599-6e0b-4f64-9ca0-c354ed79315b' before making global git config changes
+2026-12-05T09:21:46.8490384Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T09:21:46.8492684Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/playground-app/playground-app
+2026-12-05T09:21:46.8540796Z Deleting the contents of '/home/runner/work/playground-app/playground-app'
+2026-12-05T09:21:46.8542915Z ##[group]Initializing the repository
+2026-12-05T09:21:46.8545830Z [command]/usr/bin/git init /home/runner/work/playground-app/playground-app
+2026-12-05T09:21:46.8611860Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T09:21:46.8613312Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T09:21:46.8614375Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T09:21:46.8615207Z hint: call:
+2026-12-05T09:21:46.8615918Z hint:
+2026-12-05T09:21:46.8616535Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T09:21:46.8617345Z hint:
+2026-12-05T09:21:46.8618021Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T09:21:46.8619016Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T09:21:46.8619809Z hint:
+2026-12-05T09:21:46.8620367Z hint: 	git branch -m <name>
+2026-12-05T09:21:46.8620912Z hint:
+2026-12-05T09:21:46.8622218Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T09:21:46.8623978Z Initialized empty Git repository in /home/runner/work/playground-app/playground-app/.git/
+2026-12-05T09:21:46.8626651Z [command]/usr/bin/git remote add origin https://github.com/chinmay270876/playground-app
+2026-12-05T09:21:46.8694991Z ##[endgroup]
+2026-12-05T09:21:46.8695723Z ##[group]Disabling automatic garbage collection
+2026-12-05T09:21:46.8698156Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T09:21:46.8730204Z ##[endgroup]
+2026-12-05T09:21:46.8730626Z ##[group]Setting up auth
+2026-12-05T09:21:46.8736032Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T09:21:46.8773870Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T09:21:46.9154801Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T09:21:46.9183161Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T09:21:46.9398569Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T09:21:46.9424512Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T09:21:46.9637662Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T09:21:46.9670668Z ##[endgroup]
+2026-12-05T09:21:46.9671366Z ##[group]Fetching the repository
+2026-12-05T09:21:46.9677475Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e6dd0860da9c10b8238752c2087ba8989b9cb7e7:refs/remotes/origin/bug/10-infra-failure
+2026-12-05T09:21:47.2190390Z From https://github.com/chinmay270876/playground-app
+2026-12-05T09:21:47.2191309Z  * [new ref]         e6dd0860da9c10b8238752c2087ba8989b9cb7e7 -> origin/bug/10-infra-failure
+2026-12-05T09:21:47.2195357Z ##[endgroup]
+2026-12-05T09:21:47.2198429Z ##[group]Determining the checkout info
+2026-12-05T09:21:47.2198962Z ##[endgroup]
+2026-12-05T09:21:47.2204345Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T09:21:47.2250097Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T09:21:47.2276004Z ##[group]Checking out the ref
+2026-12-05T09:21:47.2279268Z [command]/usr/bin/git checkout --progress --force -B bug/10-infra-failure refs/remotes/origin/bug/10-infra-failure
+2026-12-05T09:21:47.2341482Z Switched to a new branch 'bug/10-infra-failure'
+2026-12-05T09:21:47.2345595Z branch 'bug/10-infra-failure' set up to track 'origin/bug/10-infra-failure'.
+2026-12-05T09:21:47.2349745Z ##[endgroup]
+2026-12-05T09:21:47.2384345Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T09:21:47.2404466Z e6dd0860da9c10b8238752c2087ba8989b9cb7e7
+2026-12-05T09:21:47.2619134Z ##[group]Run actions/setup-python@v5
+2026-12-05T09:21:47.2619490Z with:
+2026-12-05T09:21:47.2619748Z   python-version: 3.11
+2026-12-05T09:21:47.2620039Z   check-latest: false
+2026-12-05T09:21:47.2622346Z   token: ***
+2026-12-05T09:21:47.2622617Z   update-environment: true
+2026-12-05T09:21:47.2622924Z   allow-prereleases: false
+2026-12-05T09:21:47.2623221Z   freethreaded: false
+2026-12-05T09:21:47.2623496Z ##[endgroup]
+2026-12-05T09:21:47.3499319Z ##[group]Installed versions
+2026-12-05T09:21:47.3578365Z (node:2194) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T09:21:47.3579617Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T09:21:47.3580377Z Successfully set up CPython (3.11.18)
+2026-12-05T09:21:47.3581202Z ##[endgroup]
+2026-12-05T09:21:47.3729562Z ##[group]Run pip install -r requirements.txt
+2026-12-05T09:21:47.3730323Z [36;1mpip install -r requirements.txt[0m
+2026-12-05T09:21:47.3781915Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:21:47.3782420Z env:
+2026-12-05T09:21:47.3857616Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:21:47.3858736Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-05T09:21:47.3859655Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:21:47.3860340Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:21:47.3861065Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:21:47.3861518Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-05T09:21:47.3861906Z ##[endgroup]
+2026-12-05T09:21:48.3591012Z Collecting pytest>=8.0 (from -r requirements.txt (line 1))
+2026-12-05T09:21:48.4237220Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-05T09:21:48.6302831Z Collecting ruff>=0.6 (from -r requirements.txt (line 2))
+2026-12-05T09:21:48.6459571Z   Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+2026-12-05T09:21:48.7254855Z Collecting mypy>=1.10 (from -r requirements.txt (line 3))
+2026-12-05T09:21:48.7407553Z   Downloading mypy-2.4.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+2026-12-05T09:21:48.7766527Z ERROR: Could not find a version that satisfies the requirement nonexistent-package==99.0.0 (from versions: none)
+2026-12-05T09:21:48.7767799Z ERROR: No matching distribution found for nonexistent-package==99.0.0
+2026-12-05T09:21:48.8127976Z ##[error]Process completed with exit code 1.
+2026-12-05T09:21:48.8239218Z Post job cleanup.
+2026-12-05T09:21:48.8814564Z [command]/usr/bin/git version
+2026-12-05T09:21:48.8849850Z git version 2.56.1
+2026-12-05T09:21:48.8874777Z Temporarily overriding HOME='/home/runner/work/_temp/1b18b0c3-7ea0-49cf-bde2-5dce22d153b2' before making global git config changes
+2026-12-05T09:21:48.8875812Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T09:21:48.8878396Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/playground-app/playground-app
+2026-12-05T09:21:48.8914097Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T09:21:48.8944603Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T09:21:48.9242444Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T09:21:48.9269431Z http.https://github.com/.extraheader
+2026-12-05T09:21:48.9278564Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T09:21:48.9312021Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T09:21:48.9566951Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T09:21:48.9594587Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T09:21:48.9934156Z Cleaning up orphan processes
+2026-12-05T09:21:49.0193616Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,63 @@
+2026-12-05T09:00:00.0000000Z Current runner version: '2.330.0'
+2026-12-05T09:00:00.1000000Z ##[group]Runner Image
+2026-12-05T09:00:00.2000000Z Image: ubuntu-24.04
+2026-12-05T09:00:00.3000000Z ##[endgroup]
+2026-12-05T09:00:00.4000000Z ##[group]Run actions/checkout@v4
+2026-12-05T09:00:00.5000000Z with:
+2026-12-05T09:00:00.6000000Z   repository: chinmay270876/playground-app
+2026-12-05T09:00:00.7000000Z ##[endgroup]
+2026-12-05T09:00:00.8000000Z ##[group]Run actions/setup-python@v5
+2026-12-05T09:00:00.9000000Z ##[endgroup]
+2026-12-05T09:00:01.0000000Z ##[group]Run pip install -r requirements.txt
+2026-12-05T09:00:01.1000000Z pip install -r requirements.txt
+2026-12-05T09:00:01.2000000Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:00:01.3000000Z ##[endgroup]
+2026-12-05T09:00:01.4000000Z Collecting pytest>=8.0 (from -r requirements.txt (line 1))
+2026-12-05T09:00:01.5000000Z Successfully installed pytest-9.2.0 ruff-0.17.6 mypy-2.4.1
+2026-12-05T09:00:01.6000000Z ##[group]Run ruff check .
+2026-12-05T09:00:01.7000000Z ruff check .
+2026-12-05T09:00:01.8000000Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:00:01.9000000Z env:
+2026-12-05T09:00:02.0000000Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-12-05T09:00:02.1000000Z ##[endgroup]
+2026-12-05T09:00:02.2000000Z All checks passed!
+2026-12-05T09:00:02.3000000Z ##[group]Run mypy src
+2026-12-05T09:00:02.4000000Z mypy src
+2026-12-05T09:00:02.5000000Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:00:02.6000000Z env:
+2026-12-05T09:00:02.7000000Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-12-05T09:00:02.8000000Z ##[endgroup]
+2026-12-05T09:00:02.9000000Z Success: no issues found in 6 source files
+2026-12-05T09:00:03.0000000Z ##[group]Run pytest -q
+2026-12-05T09:00:03.1000000Z pytest -q
+2026-12-05T09:00:03.2000000Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:00:03.3000000Z env:
+2026-12-05T09:00:03.4000000Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-12-05T09:00:03.5000000Z ##[endgroup]
+2026-12-05T09:00:03.6000000Z ...F.F................................................................  [100%]
+2026-12-05T09:00:03.7000000Z =================================== FAILURES ===================================
+2026-12-05T09:00:03.8000000Z _______________________ test_total_items_across_lines ________________________
+2026-12-05T09:00:03.9000000Z 
+2026-12-05T09:00:04.0000000Z     def test_total_items_across_lines():
+2026-12-05T09:00:04.1000000Z         cart = Cart()
+2026-12-05T09:00:04.2000000Z         cart.add_item("A", Decimal("1.00"), 2)
+2026-12-05T09:00:04.3000000Z >       assert cart.total_items() == 6
+2026-12-05T09:00:04.4000000Z E       assert 5 == 6
+2026-12-05T09:00:04.5000000Z E        +  where 5 = total_items()
+2026-12-05T09:00:04.6000000Z 
+2026-12-05T09:00:04.7000000Z tests/test_cart.py:41: AssertionError
+2026-12-05T09:00:04.8000000Z ___________________________ test_add_item_default_quantity_is_one ____________
+2026-12-05T09:00:04.9000000Z 
+2026-12-05T09:00:05.0000000Z >       assert cart.total_items() == 1
+2026-12-05T09:00:05.1000000Z E       assert 0 == 1
+2026-12-05T09:00:05.2000000Z 
+2026-12-05T09:00:05.3000000Z tests/test_cart.py:25: AssertionError
+2026-12-05T09:00:05.4000000Z =========================== short test summary info ============================
+2026-12-05T09:00:05.5000000Z FAILED tests/test_cart.py::test_total_items_across_lines - assert 5 == 6
+2026-12-05T09:00:05.6000000Z FAILED tests/test_cart.py::test_add_item_default_quantity_is_one - assert 0 == 1
+2026-12-05T09:00:05.7000000Z 2 failed, 62 passed in 0.31s
+2026-12-05T09:00:05.8000000Z ##[error]Process completed with exit code 1.
+2026-12-05T09:00:05.9000000Z Post job cleanup.
+2026-12-05T09:00:06.0000000Z ##[group]Run actions/checkout@v4
+2026-12-05T09:00:06.1000000Z ##[endgroup]
+2026-12-05T09:00:06.2000000Z Cleaning up orphan processes

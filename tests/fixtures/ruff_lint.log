@@ -1,0 +1,38 @@
+2026-12-05T09:00:00.0000000Z Current runner version: '2.330.0'
+2026-12-05T09:00:00.1000000Z ##[group]Runner Image
+2026-12-05T09:00:00.2000000Z Image: ubuntu-24.04
+2026-12-05T09:00:00.3000000Z ##[endgroup]
+2026-12-05T09:00:00.4000000Z ##[group]Run actions/checkout@v4
+2026-12-05T09:00:00.5000000Z with:
+2026-12-05T09:00:00.6000000Z   repository: chinmay270876/playground-app
+2026-12-05T09:00:00.7000000Z ##[endgroup]
+2026-12-05T09:00:00.8000000Z ##[group]Run actions/setup-python@v5
+2026-12-05T09:00:00.9000000Z ##[endgroup]
+2026-12-05T09:00:01.0000000Z ##[group]Run pip install -r requirements.txt
+2026-12-05T09:00:01.1000000Z pip install -r requirements.txt
+2026-12-05T09:00:01.2000000Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:00:01.3000000Z ##[endgroup]
+2026-12-05T09:00:01.4000000Z Collecting pytest>=8.0 (from -r requirements.txt (line 1))
+2026-12-05T09:00:01.5000000Z Successfully installed pytest-9.2.0 ruff-0.17.6 mypy-2.4.1
+2026-12-05T09:00:01.6000000Z ##[group]Run ruff check .
+2026-12-05T09:00:01.7000000Z ruff check .
+2026-12-05T09:00:01.8000000Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:00:01.9000000Z env:
+2026-12-05T09:00:02.0000000Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-12-05T09:00:02.1000000Z ##[endgroup]
+2026-12-05T09:00:02.2000000Z F401 [*] `os` imported but unused
+2026-12-05T09:00:02.3000000Z  --> src/shop/utils.py:1:8
+2026-12-05T09:00:02.4000000Z   |
+2026-12-05T09:00:02.5000000Z 1 | import os
+2026-12-05T09:00:02.6000000Z   |        ^^
+2026-12-05T09:00:02.7000000Z 2 | from decimal import Decimal, InvalidOperation
+2026-12-05T09:00:02.8000000Z   |
+2026-12-05T09:00:02.9000000Z help: Remove unused import: `os`
+2026-12-05T09:00:03.0000000Z 
+2026-12-05T09:00:03.1000000Z Found 1 error.
+2026-12-05T09:00:03.2000000Z [*] 1 fixable with the `--fix` option.
+2026-12-05T09:00:03.3000000Z ##[error]Process completed with exit code 1.
+2026-12-05T09:00:03.4000000Z Post job cleanup.
+2026-12-05T09:00:03.5000000Z ##[group]Run actions/checkout@v4
+2026-12-05T09:00:03.6000000Z ##[endgroup]
+2026-12-05T09:00:03.7000000Z Cleaning up orphan processes

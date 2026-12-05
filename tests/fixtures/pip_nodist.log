@@ -1,0 +1,16 @@
+2026-12-05T09:00:00.0000000Z Current runner version: '2.330.0'
+2026-12-05T09:00:00.1000000Z ##[group]Run actions/checkout@v4
+2026-12-05T09:00:00.2000000Z ##[endgroup]
+2026-12-05T09:00:00.3000000Z ##[group]Run pip install -r requirements.txt
+2026-12-05T09:00:00.4000000Z pip install -r requirements.txt
+2026-12-05T09:00:00.5000000Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:00:00.6000000Z ##[endgroup]
+2026-12-05T09:00:00.7000000Z Collecting pytest>=8.0 (from -r requirements.txt (line 1))
+2026-12-05T09:00:00.8000000Z   Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-05T09:00:00.9000000Z ERROR: Could not find a version that satisfies the requirement nonexistent-package==99.0.0 (from versions: none)
+2026-12-05T09:00:01.0000000Z ERROR: No matching distribution found for nonexistent-package==99.0.0
+2026-12-05T09:00:01.1000000Z ##[error]Process completed with exit code 1.
+2026-12-05T09:00:01.2000000Z Post job cleanup.
+2026-12-05T09:00:01.3000000Z ##[group]Run actions/checkout@v4
+2026-12-05T09:00:01.4000000Z ##[endgroup]
+2026-12-05T09:00:01.5000000Z Cleaning up orphan processes

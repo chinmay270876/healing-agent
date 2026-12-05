@@ -1,0 +1,244 @@
+﻿2026-12-05T09:30:13.4039250Z Current runner version: '2.338.2'
+2026-12-05T09:30:13.4056345Z ##[group]Runner Image Provisioner
+2026-12-05T09:30:13.4057035Z Hosted Compute Agent
+2026-12-05T09:30:13.4057450Z Version: 20261111.635
+2026-12-05T09:30:13.4057903Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T09:30:13.4058433Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T09:30:13.4058932Z Worker ID: {13bb9f32-8a48-401c-901b-c116bb36aaeb}
+2026-12-05T09:30:13.4059450Z Region: us-west-2
+2026-12-05T09:30:13.4059844Z Cloud: AWS
+2026-12-05T09:30:13.4060408Z ##[endgroup]
+2026-12-05T09:30:13.4061410Z ##[group]Operating System
+2026-12-05T09:30:13.4061875Z Ubuntu
+2026-12-05T09:30:13.4062268Z 26.04.1
+2026-12-05T09:30:13.4062649Z LTS
+2026-12-05T09:30:13.4063001Z ##[endgroup]
+2026-12-05T09:30:13.4063748Z ##[group]Runner Image
+2026-12-05T09:30:13.4064193Z Image: ubuntu-26.04
+2026-12-05T09:30:13.4064601Z Version: 20261129.15.1
+2026-12-05T09:30:13.4065514Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T09:30:13.4066600Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T09:30:13.4067292Z ##[endgroup]
+2026-12-05T09:30:13.4068172Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T09:30:13.4069862Z Contents: read
+2026-12-05T09:30:13.4070454Z Metadata: read
+2026-12-05T09:30:13.4070866Z Packages: read
+2026-12-05T09:30:13.4071241Z ##[endgroup]
+2026-12-05T09:30:13.4072744Z Secret source: Actions
+2026-12-05T09:30:13.4073571Z Cache mode: write
+2026-12-05T09:30:13.4074213Z Prepare workflow directory
+2026-12-05T09:30:13.4297584Z Prepare all required actions
+2026-12-05T09:30:13.4348417Z Getting action download info
+2026-12-05T09:30:13.7690829Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T09:30:15.9142449Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-05T09:30:16.2408191Z Complete job name: checks
+2026-12-05T09:30:16.3142403Z ##[group]Run actions/checkout@v4
+2026-12-05T09:30:16.3143783Z with:
+2026-12-05T09:30:16.3144696Z   repository: chinmay270876/playground-app
+2026-12-05T09:30:16.3151655Z   token: ***
+2026-12-05T09:30:16.3152452Z   ssh-strict: true
+2026-12-05T09:30:16.3153229Z   ssh-user: git
+2026-12-05T09:30:16.3154170Z   persist-credentials: true
+2026-12-05T09:30:16.3155050Z   clean: true
+2026-12-05T09:30:16.3155890Z   sparse-checkout-cone-mode: true
+2026-12-05T09:30:16.3156819Z   fetch-depth: 1
+2026-12-05T09:30:16.3157594Z   fetch-tags: false
+2026-12-05T09:30:16.3158380Z   show-progress: true
+2026-12-05T09:30:16.3159195Z   lfs: false
+2026-12-05T09:30:16.3159974Z   submodules: false
+2026-12-05T09:30:16.3160792Z   set-safe-directory: true
+2026-12-05T09:30:16.3161695Z   allow-unsafe-pr-checkout: false
+2026-12-05T09:30:16.3162780Z ##[endgroup]
+2026-12-05T09:30:19.5120153Z Syncing repository: chinmay270876/playground-app
+2026-12-05T09:30:19.5122116Z ##[group]Getting Git version info
+2026-12-05T09:30:19.5122985Z Working directory is '/home/runner/work/playground-app/playground-app'
+2026-12-05T09:30:19.5124193Z [command]/usr/bin/git version
+2026-12-05T09:30:19.5124698Z git version 2.56.1
+2026-12-05T09:30:19.5139804Z ##[endgroup]
+2026-12-05T09:30:19.5145662Z Temporarily overriding HOME='/home/runner/work/_temp/b4bbbde5-b7df-45c4-9dbe-e853c4a03ab7' before making global git config changes
+2026-12-05T09:30:19.5146576Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T09:30:19.5149789Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/playground-app/playground-app
+2026-12-05T09:30:19.5576256Z Deleting the contents of '/home/runner/work/playground-app/playground-app'
+2026-12-05T09:30:19.5577618Z ##[group]Initializing the repository
+2026-12-05T09:30:19.5578854Z [command]/usr/bin/git init /home/runner/work/playground-app/playground-app
+2026-12-05T09:30:19.6498538Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T09:30:19.6499739Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T09:30:19.6500377Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T09:30:19.6500820Z hint: call:
+2026-12-05T09:30:19.6501063Z hint:
+2026-12-05T09:30:19.6501565Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T09:30:19.6501914Z hint:
+2026-12-05T09:30:19.6502269Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T09:30:19.6502739Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T09:30:19.6503094Z hint:
+2026-12-05T09:30:19.6503552Z hint: 	git branch -m <name>
+2026-12-05T09:30:19.6503907Z hint:
+2026-12-05T09:30:19.6504351Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T09:30:19.6519369Z Initialized empty Git repository in /home/runner/work/playground-app/playground-app/.git/
+2026-12-05T09:30:19.6527791Z [command]/usr/bin/git remote add origin https://github.com/chinmay270876/playground-app
+2026-12-05T09:30:19.6594080Z ##[endgroup]
+2026-12-05T09:30:19.6594556Z ##[group]Disabling automatic garbage collection
+2026-12-05T09:30:19.6596237Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T09:30:19.6617267Z ##[endgroup]
+2026-12-05T09:30:19.6617709Z ##[group]Setting up auth
+2026-12-05T09:30:19.6621742Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T09:30:19.6643637Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T09:30:20.0918681Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T09:30:20.0946439Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T09:30:20.1122759Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T09:30:20.1146486Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T09:30:20.1315159Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T09:30:20.1339865Z ##[endgroup]
+2026-12-05T09:30:20.1340326Z ##[group]Fetching the repository
+2026-12-05T09:30:20.1346450Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5050389d0a4c1ef7b2c3a69677b3d3cdbd5b67c0:refs/remotes/origin/bug/09-flaky-test
+2026-12-05T09:30:20.5515743Z From https://github.com/chinmay270876/playground-app
+2026-12-05T09:30:20.5516267Z  * [new ref]         5050389d0a4c1ef7b2c3a69677b3d3cdbd5b67c0 -> origin/bug/09-flaky-test
+2026-12-05T09:30:20.5519026Z ##[endgroup]
+2026-12-05T09:30:20.5519712Z ##[group]Determining the checkout info
+2026-12-05T09:30:20.5521003Z ##[endgroup]
+2026-12-05T09:30:20.5525327Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T09:30:20.5571262Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T09:30:20.5591133Z ##[group]Checking out the ref
+2026-12-05T09:30:20.5593903Z [command]/usr/bin/git checkout --progress --force -B bug/09-flaky-test refs/remotes/origin/bug/09-flaky-test
+2026-12-05T09:30:20.5689595Z Switched to a new branch 'bug/09-flaky-test'
+2026-12-05T09:30:20.5696977Z branch 'bug/09-flaky-test' set up to track 'origin/bug/09-flaky-test'.
+2026-12-05T09:30:20.5699799Z ##[endgroup]
+2026-12-05T09:30:20.5740655Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T09:30:20.5758004Z 5050389d0a4c1ef7b2c3a69677b3d3cdbd5b67c0
+2026-12-05T09:30:20.5977683Z ##[group]Run actions/setup-python@v5
+2026-12-05T09:30:20.5977967Z with:
+2026-12-05T09:30:20.5978183Z   python-version: 3.11
+2026-12-05T09:30:20.5978417Z   check-latest: false
+2026-12-05T09:30:20.5980419Z   token: ***
+2026-12-05T09:30:20.5980674Z   update-environment: true
+2026-12-05T09:30:20.5980915Z   allow-prereleases: false
+2026-12-05T09:30:20.5981175Z   freethreaded: false
+2026-12-05T09:30:20.5981420Z ##[endgroup]
+2026-12-05T09:30:20.6978857Z ##[group]Installed versions
+2026-12-05T09:30:21.1295948Z (node:2341) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T09:30:21.1296803Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T09:30:21.1297293Z Successfully set up CPython (3.11.18)
+2026-12-05T09:30:21.1297952Z ##[endgroup]
+2026-12-05T09:30:21.1396090Z ##[group]Run pip install -r requirements.txt
+2026-12-05T09:30:21.1396498Z [36;1mpip install -r requirements.txt[0m
+2026-12-05T09:30:21.1716888Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:30:21.1717178Z env:
+2026-12-05T09:30:21.1717560Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:21.1717988Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-05T09:30:21.1718385Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:21.1718733Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:21.1719084Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:21.1719484Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-05T09:30:21.1719830Z ##[endgroup]
+2026-12-05T09:30:27.1033715Z Collecting pytest>=8.0 (from -r requirements.txt (line 1))
+2026-12-05T09:30:27.1364199Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-05T09:30:27.3536169Z Collecting ruff>=0.6 (from -r requirements.txt (line 2))
+2026-12-05T09:30:27.3620217Z   Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+2026-12-05T09:30:27.4410302Z Collecting mypy>=1.10 (from -r requirements.txt (line 3))
+2026-12-05T09:30:27.4491411Z   Downloading mypy-2.4.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+2026-12-05T09:30:27.4620354Z Collecting iniconfig>=2 (from pytest>=8.0->-r requirements.txt (line 1))
+2026-12-05T09:30:27.4696253Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-05T09:30:27.4838531Z Collecting packaging>=24 (from pytest>=8.0->-r requirements.txt (line 1))
+2026-12-05T09:30:27.4919591Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-05T09:30:27.5074886Z Collecting pluggy<2,>=1.6 (from pytest>=8.0->-r requirements.txt (line 1))
+2026-12-05T09:30:27.5158548Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-05T09:30:27.5321999Z Collecting pygments>=2.15 (from pytest>=8.0->-r requirements.txt (line 1))
+2026-12-05T09:30:27.5399212Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-05T09:30:27.5557258Z Collecting typing_extensions>=4.6.0 (from mypy>=1.10->-r requirements.txt (line 3))
+2026-12-05T09:30:27.5636323Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-05T09:30:27.5749471Z Collecting mypy_extensions>=1.0.0 (from mypy>=1.10->-r requirements.txt (line 3))
+2026-12-05T09:30:27.5825068Z   Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+2026-12-05T09:30:27.5949129Z Collecting pathspec>=1.0.0 (from mypy>=1.10->-r requirements.txt (line 3))
+2026-12-05T09:30:27.6030127Z   Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+2026-12-05T09:30:27.6849941Z Collecting librt>=0.16.0 (from mypy>=1.10->-r requirements.txt (line 3))
+2026-12-05T09:30:27.6927981Z   Downloading librt-0.17.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.3 kB)
+2026-12-05T09:30:27.7264710Z Collecting ast-serialize<1.0.0,>=0.12.1 (from mypy>=1.10->-r requirements.txt (line 3))
+2026-12-05T09:30:27.7341242Z   Downloading ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.4 kB)
+2026-12-05T09:30:27.7459511Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-05T09:30:27.7733848Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-05T09:30:27.7824468Z Downloading ruff-0.17.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.6 MB)
+2026-12-05T09:30:27.8604811Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.6/10.6 MB 241.3 MB/s  0:00:00
+2026-12-05T09:30:27.8724537Z Downloading mypy-2.4.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (15.4 MB)
+2026-12-05T09:30:27.9370507Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.4/15.4 MB 240.6 MB/s  0:00:00
+2026-12-05T09:30:27.9447518Z Downloading ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+2026-12-05T09:30:27.9493212Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 332.9 MB/s  0:00:00
+2026-12-05T09:30:27.9568338Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-05T09:30:27.9654953Z Downloading librt-0.17.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (604 kB)
+2026-12-05T09:30:27.9717432Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 604.6/604.6 kB 96.8 MB/s  0:00:00
+2026-12-05T09:30:27.9792572Z Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+2026-12-05T09:30:27.9900246Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-05T09:30:27.9991210Z Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+2026-12-05T09:30:28.0080382Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-05T09:30:28.0128027Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 289.0 MB/s  0:00:00
+2026-12-05T09:30:28.0202616Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-05T09:30:28.4189046Z Installing collected packages: typing_extensions, ruff, pygments, pluggy, pathspec, packaging, mypy_extensions, iniconfig, ast-serialize, pytest, librt, mypy
+2026-12-05T09:30:30.1253132Z 
+2026-12-05T09:30:30.1265370Z Successfully installed ast-serialize-0.13.1 iniconfig-2.3.1 librt-0.17.0 mypy-2.4.1 mypy_extensions-1.2.0 packaging-26.4 pathspec-1.1.1 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 ruff-0.17.6 typing_extensions-4.16.0
+2026-12-05T09:30:30.1981074Z ##[group]Run ruff check .
+2026-12-05T09:30:30.1981390Z [36;1mruff check .[0m
+2026-12-05T09:30:30.1999959Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:30:30.2000215Z env:
+2026-12-05T09:30:30.2000784Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:30.2001168Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-05T09:30:30.2001558Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:30.2001902Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:30.2002233Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:30.2002551Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-05T09:30:30.2002861Z ##[endgroup]
+2026-12-05T09:30:30.2094055Z All checks passed!
+2026-12-05T09:30:30.2121284Z ##[group]Run mypy src
+2026-12-05T09:30:30.2121558Z [36;1mmypy src[0m
+2026-12-05T09:30:30.2134959Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:30:30.2135215Z env:
+2026-12-05T09:30:30.2135472Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:30.2135989Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-05T09:30:30.2136400Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:30.2136747Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:30.2137075Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:30.2137401Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-05T09:30:30.2137710Z ##[endgroup]
+2026-12-05T09:30:30.9552545Z Success: no issues found in 6 source files
+2026-12-05T09:30:30.9606113Z ##[group]Run pytest -q
+2026-12-05T09:30:30.9606401Z [36;1mpytest -q[0m
+2026-12-05T09:30:30.9624673Z shell: /usr/bin/bash -e {0}
+2026-12-05T09:30:30.9624931Z env:
+2026-12-05T09:30:30.9625203Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:30.9625726Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-05T09:30:30.9626125Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:30.9626469Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:30.9626810Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-05T09:30:30.9627150Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-05T09:30:30.9627799Z ##[endgroup]
+2026-12-05T09:30:31.5221675Z ................................................................F        [100%]
+2026-12-05T09:30:31.5222244Z =================================== FAILURES ===================================
+2026-12-05T09:30:31.5222836Z _________________________ test_flaky_random_threshold __________________________
+2026-12-05T09:30:31.5223086Z 
+2026-12-05T09:30:31.5223240Z     def test_flaky_random_threshold():
+2026-12-05T09:30:31.5223797Z >       assert random.random() < 0.67
+2026-12-05T09:30:31.5224134Z E       assert 0.7400977418950052 < 0.67
+2026-12-05T09:30:31.5224595Z E        +  where 0.7400977418950052 = <built-in method random of Random object at 0x648fcd97a920>()
+2026-12-05T09:30:31.5225122Z E        +    where <built-in method random of Random object at 0x648fcd97a920> = random.random
+2026-12-05T09:30:31.5225460Z 
+2026-12-05T09:30:31.5225608Z tests/test_utils.py:60: AssertionError
+2026-12-05T09:30:31.5225983Z =========================== short test summary info ============================
+2026-12-05T09:30:31.5226528Z FAILED tests/test_utils.py::test_flaky_random_threshold - assert 0.7400977418950052 < 0.67
+2026-12-05T09:30:31.5226995Z  +  where 0.7400977418950052 = <built-in method random of Random object at 0x648fcd97a920>()
+2026-12-05T09:30:31.5227424Z  +    where <built-in method random of Random object at 0x648fcd97a920> = random.random
+2026-12-05T09:30:31.5227807Z 1 failed, 64 passed in 0.06s
+2026-12-05T09:30:31.5424172Z ##[error]Process completed with exit code 1.
+2026-12-05T09:30:31.5532980Z Post job cleanup.
+2026-12-05T09:30:31.6135704Z [command]/usr/bin/git version
+2026-12-05T09:30:31.6164150Z git version 2.56.1
+2026-12-05T09:30:31.6194455Z Temporarily overriding HOME='/home/runner/work/_temp/7806adfe-fe8e-4d9f-a7a2-7b3bb721034d' before making global git config changes
+2026-12-05T09:30:31.6195077Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T09:30:31.6198934Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/playground-app/playground-app
+2026-12-05T09:30:31.6229809Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T09:30:31.6253105Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T09:30:31.6459493Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T09:30:31.6475510Z http.https://github.com/.extraheader
+2026-12-05T09:30:31.6482707Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T09:30:31.6511523Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T09:30:31.6737726Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T09:30:31.6759850Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T09:30:31.7031357Z Cleaning up orphan processes
+2026-12-05T09:30:31.7291624Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
