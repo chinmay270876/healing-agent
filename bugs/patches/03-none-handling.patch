@@ -1,0 +1,11 @@
+diff --git a/src/shop/utils.py b/src/shop/utils.py
+index 4dfabdb..6e6e22d 100644
+--- a/src/shop/utils.py
++++ b/src/shop/utils.py
+@@ -28,6 +28,4 @@ def chunk(items: list[T], size: int) -> list[list[T]]:
+ 
+ 
+ def clean_note(note: str | None) -> str:
+-    if note is None:
+-        return ""
+     return note.strip()

@@ -1,0 +1,13 @@
+diff --git a/src/shop/cart.py b/src/shop/cart.py
+index ad45c65..ecd3685 100644
+--- a/src/shop/cart.py
++++ b/src/shop/cart.py
+@@ -33,7 +33,7 @@ class Cart:
+ 
+     def total_items(self) -> int:
+         count = 0
+-        for i in range(len(self.items)):
++        for i in range(len(self.items) - 1):
+             count += self.items[i].quantity
+         return count
+ 

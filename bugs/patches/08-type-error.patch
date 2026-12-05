@@ -1,0 +1,13 @@
+diff --git a/src/shop/inventory.py b/src/shop/inventory.py
+index 856d661..d28582a 100644
+--- a/src/shop/inventory.py
++++ b/src/shop/inventory.py
+@@ -19,7 +19,7 @@ class Inventory:
+         self._stock[sku] -= qty
+ 
+     def available(self, sku: str) -> int:
+-        return self._stock.get(sku, 0)
++        return self._stock.get(sku)
+ 
+     def has_stock(self, sku: str, qty: int) -> bool:
+         return self.available(sku) >= qty
