@@ -43,13 +43,19 @@ def triage_run(ci, run_id: int, out_dir: str = "runs") -> FailureReport:
     return report
 
 
-def run_batch(ci, manifest_path: str, out_dir: str = "runs") -> list[tuple]:
-    manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+def latest_bug_runs(ci) -> dict[str, dict]:
+    """Latest failed run for each bug/* branch."""
     latest: dict[str, dict] = {}
     for run in ci.list_failed_runs(limit=100):  # newest first
         branch = run.get("head_branch", "")
         if branch.startswith("bug/") and branch not in latest:
             latest[branch] = run
+    return latest
+
+
+def run_batch(ci, manifest_path: str, out_dir: str = "runs") -> list[tuple]:
+    manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    latest = latest_bug_runs(ci)
 
     rows = []
     for entry in manifest:
