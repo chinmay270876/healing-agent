@@ -11,6 +11,9 @@ class Settings:
     target_repo: str
     webhook_secret: str
     runs_dir: str
+    agent_model: str
+    max_steps: int
+    token_budget: int
 
 
 def load_settings() -> Settings:
@@ -21,4 +24,7 @@ def load_settings() -> Settings:
         target_repo=os.getenv("TARGET_REPO", "chinmay270876/playground-app"),
         webhook_secret=os.getenv("WEBHOOK_SECRET", ""),
         runs_dir=os.getenv("RUNS_DIR", "runs"),
+        agent_model=os.getenv("AGENT_MODEL", "claude-sonnet-5-5"),
+        max_steps=int(os.getenv("AGENT_MAX_STEPS", "15")),
+        token_budget=int(os.getenv("AGENT_TOKEN_BUDGET", "150000")),
     )
