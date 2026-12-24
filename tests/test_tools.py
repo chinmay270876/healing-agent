@@ -150,3 +150,24 @@ def test_unknown_tool_and_bad_arguments_are_error_results():
     assert err and "unknown tool" in out
     out, err = box.call("read_file", {})
     assert err and "bad arguments" in out
+
+
+def test_edit_file_refuses_to_add_suppression_markers():
+    box, root = make_box()
+    before = (root / "src" / "shop" / "cart.py").read_text(encoding="utf-8")
+    for marker in ("# noqa", "# type: ignore", "@pytest.mark.skip"):
+        out, err = box.call("edit_file", {"path": "src/shop/cart.py",
+                                          "old_str": "return len(items)",
+                                          "new_str": f"return len(items)  {marker}"})
+        assert err and "suppression" in out, marker
+    assert (root / "src" / "shop" / "cart.py").read_text(encoding="utf-8") == before
+
+
+def test_edit_file_allows_keeping_an_existing_suppression_comment():
+    box, root = make_box()
+    target = root / "src" / "shop" / "old.py"
+    target.write_text("import os  # noqa: F401\nx = 1\n", encoding="utf-8")
+    out, err = box.call("edit_file", {"path": "src/shop/old.py",
+                                      "old_str": "import os  # noqa: F401\nx = 1",
+                                      "new_str": "import os  # noqa: F401\nx = 2"})
+    assert not err, out

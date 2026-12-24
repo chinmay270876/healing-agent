@@ -1,0 +1,13 @@
+diff --git a/tests/test_pricing.py b/tests/test_pricing.py
+index 2b8f9a9..5ae9171 100644
+--- a/tests/test_pricing.py
++++ b/tests/test_pricing.py
+@@ -6,7 +6,7 @@ from shop.pricing import add_tax, apply_discount, line_total, round_money
+ 
+ 
+ def test_discount_ten_percent():
+-    assert apply_discount(Decimal("200.00"), 10) == Decimal("180.00")
++    assert apply_discount(Decimal("200.00"), 10) == Decimal("181.00")
+ 
+ 
+ def test_discount_zero_percent():

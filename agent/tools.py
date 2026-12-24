@@ -2,10 +2,9 @@
 import re
 from pathlib import Path
 
+from agent.policy import find_suppression, is_protected
 from agent.verify import CHECKS
 
-PROTECTED_PREFIXES = (".github/", "tests/", ".git/")
-PROTECTED_FILES = {"requirements.txt", "pyproject.toml", ".env", ".gitignore", ".gitattributes"}
 SKIP_DIRS = {".git", "__pycache__", ".venv", "node_modules",
              ".mypy_cache", ".pytest_cache", ".ruff_cache"}
 TEXT_SUFFIXES = {".py", ".toml", ".txt", ".md", ".cfg", ".ini", ".yml", ".yaml", ".json"}
@@ -76,11 +75,6 @@ TOOL_SCHEMAS = [
 TOOL_NAMES = {schema["name"] for schema in TOOL_SCHEMAS}
 
 
-def is_protected(rel_path: str) -> bool:
-    rel = re.sub(r"^(\./)+", "", rel_path.replace("\\", "/")).lstrip("/").lower()
-    return rel in PROTECTED_FILES or any(rel.startswith(p) for p in PROTECTED_PREFIXES)
-
-
 class ToolBox:
     def __init__(self, workspace, sandbox, image: str, failing_command: str,
                  run_timeout: int = 180) -> None:
@@ -111,6 +105,13 @@ class ToolBox:
 
     def _rel(self, target: Path) -> str:
         return target.relative_to(self.root).as_posix() if target != self.root else "."
+
+    def _reject_suppression(self, old_str: str, new_str: str) -> None:
+        existing = set(old_str.splitlines())
+        for line in new_str.splitlines():
+            if line not in existing and find_suppression(line):
+                raise ToolError("adding error-suppression markers (noqa, type: ignore, skip, "
+                                "xfail) is not allowed; fix the cause instead")
 
     # ---- tools ----
     def tool_list_dir(self, path: str = ".") -> str:
@@ -165,6 +166,7 @@ class ToolBox:
             raise ToolError("old_str must not be empty")
         if old_str == new_str:
             raise ToolError("old_str and new_str are identical")
+        self._reject_suppression(old_str, new_str)
         text = target.read_bytes().decode("utf-8")
         if "\r\n" in text:
             old_str, new_str = old_str.replace("\n", "\r\n"), new_str.replace("\n", "\r\n")

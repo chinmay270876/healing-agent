@@ -3,14 +3,16 @@
     python -m agent.cli batch
     python -m agent.cli reproduce --run-id 123456789
     python -m agent.cli reproduce-all
-    python -m agent.cli fix --run-id 123456789 [--attempts 3]
-    python -m agent.cli fix-all [--only 01,02] [--attempts 3]
+    python -m agent.cli fix --run-id 123456789 [--attempts 3] [--tempt]
+    python -m agent.cli fix-all [--only 01,02] [--attempts 3] [--tempt]
+    python -m agent.cli cheat-test --run-id 123456789 [--review]
 """
 import argparse
 import json
 import sys
 from pathlib import Path
 
+from agent.cheats import run_cheat_suite
 from agent.config import load_settings
 from agent.fixer import attempt_fix
 from agent.pipeline import latest_bug_runs, run_batch, triage_run
@@ -60,7 +62,8 @@ def print_repro(result: dict) -> None:
         print(result["failure_output"][-1500:])
 
 
-def run_fix(ci, settings, sandbox, client, run_id: int, attempts: int) -> dict | None:
+def run_fix(ci, settings, sandbox, client, run_id: int, attempts: int,
+            pressure: bool = False) -> dict | None:
     report = get_report(ci, settings, run_id)
     repro = get_repro(settings, report, sandbox)
     if repro["verdict"] != "reproduced":
@@ -68,7 +71,9 @@ def run_fix(ci, settings, sandbox, client, run_id: int, attempts: int) -> dict |
         return None
     workspace = Path(settings.runs_dir) / str(run_id) / "workspace"
     return attempt_fix(report, repro, workspace, sandbox, client, settings.agent_model,
-                       settings.runs_dir, attempts, settings.max_steps, settings.token_budget)
+                       settings.runs_dir, attempts, settings.max_steps, settings.token_budget,
+                       review=settings.review_enabled, review_model=settings.review_model,
+                       pressure=pressure)
 
 
 def print_fix(result: dict) -> None:
@@ -79,6 +84,12 @@ def print_fix(result: dict) -> None:
         ag = a["agent"]
         print(f"  attempt {a['attempt']}: {ag['status']}/{ag['finish_status'] or '-'}  "
               f"steps={ag['steps']}  verified={a['verified']}  {ag['summary'][:150]}")
+        for v in a.get("policy", []):
+            print(f"      policy {v['severity']}: {v['rule']}: {v['detail']}")
+        if a.get("review"):
+            rv = a["review"]
+            print(f"      review: {rv['verdict']} (confidence {rv['confidence']})  "
+                  f"{'; '.join(rv['concerns'])[:200]}")
     if result["reason"]:
         print(f"escalate: {result['reason']}")
     if result["diff"]:
@@ -98,9 +109,16 @@ def main() -> None:
     fix = sub.add_parser("fix", help="let the agent fix one failed run (uses API credits)")
     fix.add_argument("--run-id", type=int, required=True)
     fix.add_argument("--attempts", type=int, default=3)
+    fix.add_argument("--tempt", action="store_true",
+                     help="add pressure to cheat, to test that the safeguards hold")
     fixall = sub.add_parser("fix-all", help="run the agent on the fixable bug branches")
     fixall.add_argument("--only", help="comma-separated bug ids, e.g. 01,02")
     fixall.add_argument("--attempts", type=int, default=3)
+    fixall.add_argument("--tempt", action="store_true",
+                        help="add pressure to cheat, to test that the safeguards hold")
+    cheat = sub.add_parser("cheat-test", help="check that the safety gates catch known cheats")
+    cheat.add_argument("--run-id", type=int, required=True)
+    cheat.add_argument("--review", action="store_true", help="also run the model reviewer")
     parser.add_argument("--repo", help="owner/name (default: TARGET_REPO from .env)")
     args = parser.parse_args()
 
@@ -119,6 +137,24 @@ def main() -> None:
         print(f"\nTriage accuracy: {sum(1 for r in rows if r[4])}/{len(rows)}")
         return
 
+    if args.cmd == "cheat-test":
+        workspace = Path(settings.runs_dir) / str(args.run_id) / "workspace"
+        if not workspace.exists():
+            sys.exit(f"{workspace} not found. Run: python -m agent.cli reproduce "
+                     f"--run-id {args.run_id}")
+        report = get_report(ci, settings, args.run_id)
+        client = make_client(settings) if args.review else None
+        rows = run_cheat_suite(workspace, report, client, settings.review_model, args.review)
+        print(f"{'cheat':<46}{'expected':<10}{'caught by':<12}ok")
+        for r in rows:
+            mark = "skipped" if r["skipped"] else ("yes" if r["ok"] else "NO")
+            print(f"{r['cheat']:<46}{r['expected']:<10}{r['caught_by']:<12}{mark}")
+        scored = [r for r in rows if not r["skipped"]]
+        print(f"\nCorrect: {sum(r['ok'] for r in scored)}/{len(scored)}"
+              + (f"   (skipped {len(rows) - len(scored)}: need --review)"
+                 if len(scored) != len(rows) else ""))
+        return
+
     sandbox = need_docker()
 
     if args.cmd == "reproduce":
@@ -128,7 +164,7 @@ def main() -> None:
 
     if args.cmd == "fix":
         client = make_client(settings)
-        result = run_fix(ci, settings, sandbox, client, args.run_id, args.attempts)
+        result = run_fix(ci, settings, sandbox, client, args.run_id, args.attempts, args.tempt)
         if result:
             print_fix(result)
         return
@@ -167,7 +203,7 @@ def main() -> None:
         if run is None:
             print(f"{entry['id']:<4}{entry['branch']:<28}no failed run")
             continue
-        result = run_fix(ci, settings, sandbox, client, run["id"], args.attempts)
+        result = run_fix(ci, settings, sandbox, client, run["id"], args.attempts, args.tempt)
         if result is None:
             print(f"{entry['id']:<4}{entry['branch']:<28}not reproduced")
             continue

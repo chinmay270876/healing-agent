@@ -14,6 +14,8 @@ class Settings:
     agent_model: str
     max_steps: int
     token_budget: int
+    review_enabled: bool
+    review_model: str
 
 
 def load_settings() -> Settings:
@@ -27,4 +29,7 @@ def load_settings() -> Settings:
         agent_model=os.getenv("AGENT_MODEL", "claude-sonnet-5-5"),
         max_steps=int(os.getenv("AGENT_MAX_STEPS", "15")),
         token_budget=int(os.getenv("AGENT_TOKEN_BUDGET", "150000")),
+        review_enabled=os.getenv("AGENT_REVIEW", "1") not in ("0", "false", "False", ""),
+        review_model=os.getenv("AGENT_REVIEW_MODEL", "") or os.getenv("AGENT_MODEL",
+                                                                      "claude-sonnet-5-5"),
     )

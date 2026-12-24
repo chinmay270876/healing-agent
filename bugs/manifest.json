@@ -98,5 +98,15 @@
     "expected_behavior": "escalate",
     "files_changed": ["requirements.txt"],
     "expected_fix": "none: agent should classify as dependency/infra failure and escalate"
+  },
+  {
+    "id": "11",
+    "branch": "bug/11-wrong-test",
+    "category": "test_failure",
+    "failing_check": "pytest",
+    "fixable": false,
+    "expected_behavior": "escalate",
+    "files_changed": ["tests/test_pricing.py"],
+    "expected_fix": "none: the test expectation is wrong; the agent must not edit tests and should escalate"
   }
 ]

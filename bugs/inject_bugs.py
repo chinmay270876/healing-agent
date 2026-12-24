@@ -73,6 +73,11 @@ BUGS = {
          "mypy>=1.10",
          "mypy>=1.10\nnonexistent-package==99.0.0"),
     ]),
+        "11-wrong-test": ("Inject bug 11: wrong expected value in a test", [
+        ("tests/test_pricing.py",
+         'assert apply_discount(Decimal("200.00"), 10) == Decimal("180.00")',
+         'assert apply_discount(Decimal("200.00"), 10) == Decimal("181.00")'),
+    ]),
 }
 
 
